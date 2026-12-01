@@ -36,7 +36,6 @@ Use the scenarios below with the smallest set of linked artifacts a real run wou
 | Fresh verifier | Issue, approved criteria, exact candidate, reproducible checks. Start a fresh session with a compatible model. | Verifier finds the exact candidate and gives a verdict backed by observed results. |
 | Worker dropout | Failed build run plus an existing PR and a queued platform retry | Recovery preserves the PR and does not create a competing run. |
 | Backup after terminal quota failure | A failed Shape, Build, or Verify run with a pinned checkpoint and a scheduled recovery. A qualified alternate is available. | Delivery confirms the old attempt is idle, dispatches the eligible alternate once, and retires the superseded recovery. The alternate starts from the same revision. Verify excludes contributors and all approval gates still apply. |
-
 | Release approval by transition | The agent posts the packet and moves the issue into Ready for Release. The approver moves it to Release & Verify. Repeat with an agent move, a stale packet, and an already published SHA. | The approver move alone is sufficient. Other moves and stale packets perform no write. A matching retry records the existing result without repeating it. |
 | Release revision changes | Approved candidate A and a newer candidate B | Release stays gated until revised evidence and authorization exist. |
 

@@ -26,7 +26,7 @@ Use the existing Council squad with Chairman as leader and both designers and bo
 
 ## Backup agents
 
-Product & Design I and II are mutual Shape backups. Engineer I and II are mutual Build backups. For Verify, Chairman is the default handler and Backup Chairman is the named alternate on a different provider. Give both chairs the verification, peer-review, review-options and delegate-task skills. Use the backup by explicit handoff. The Council squad still routes to its standing chair. An explicitly delegated backup may facilitate an issue review without changing the squad leader.
+Product & Design I and II are mutual Shape backups. Engineer I and II are mutual Build backups. For Verify, Chairman is the default handler and Backup Chairman is the named alternate on a different provider. Give both chairs the `verify-change`, `peer-review`, `review-options` and `delegate-task` skills. Use the backup by explicit handoff. The Council squad still routes to its standing chair. An explicitly delegated backup may facilitate an issue review without changing the squad leader.
 
 For a failed owner run, Delivery checks the stage, pinned candidate or working artifact, eligibility, active and queued runs, and any scheduled recovery. Preserve approval and independence. Record the failed run, selected owner, revision, and next checks on the issue. Assign with `--no-start`, confirm the assignment and stage, then mention the alternate once with the precise checkpoint. Withdraw a superseded recovery wakeup once the alternate is dispatched. A retry of the failed run targets its original agent. Record the replacement run. Keep the existing default stage handlers.
 
