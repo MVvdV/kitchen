@@ -6,6 +6,14 @@ The parent owns the application outcome. Keep the Delivery Lead assigned through
 
 Group work into numbered stages. Work in the same stage can start independently. Record all children unassigned in Todo before dispatching eligible first-wave work to Build. When a stage closes, check the actual outcomes and dependencies before promoting the next wave. A cancelled required child needs a recorded scope decision before advancing.
 
+## Product checkpoints
+
+At planning, name the earliest coherent user journey worth trying, its required slices, and which product choices warrant earlier human input. At a wave boundary, Delivery records on the parent that it opened a checkpoint, dispatched eligible work, or is waiting on a named dependency. Register the project tool's supported completion trigger before dispatching the work it observes. Use a bounded fallback and record any recovery needed.
+
+Create one linked checkpoint per parent and outcome or decision. Keep it outside the staged delivery hierarchy and assign it to the designated decision-maker. Reuse an open checkpoint on replay. Use the [checkpoint template](../templates/checkpoint.md). For a build review, verify the revision and launch steps first and give a short walkthrough. For a product choice, name the question, options, tradeoffs, recommendation, and affected tickets. Explain whether feedback is optional and which work can proceed. Pause only the work that needs the answer.
+
+Delivery retains the parent. Capture the human's response in the checkpoint, apply it to the affected work, and record the outcome before closing the checkpoint. Route selected design work to Shape under the project's normal start and approval policy. A request to defer a review counts only where the checkpoint allows it. Build feedback and shaping choices carry no release authority.
+
 ## Select a Shape or Build owner
 
 The product approver selects either designer when initiating Shape. Delivery selects either engineer when dispatching Build. Prefer continuity on returns, and choose the other peer if the previous owner cannot continue. Record the intended owner and checkpoint, then use the project integration to dispatch explicitly. Reread the issue and active attempts before retrying a partial handoff. See [team organisation](../governance/team-organisation.md).

@@ -52,6 +52,16 @@
       ]
     },
     {
+      "key": "needs_your_input",
+      "name": "Needs Your Input",
+      "handler": null,
+      "owner_selection": "explicit",
+      "targets": [
+        "done",
+        "cancelled"
+      ]
+    },
+    {
       "key": "build",
       "name": "Build",
       "handler": "engineering",

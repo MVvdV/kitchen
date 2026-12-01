@@ -11,4 +11,4 @@ Before creating or dispatching work, compare the approved scope with affected ex
 
 Keep a self-contained change as one ticket. Otherwise identify the smallest end-to-end outcomes that can be implemented, integrated, and verified independently. Split by observable behavior where possible.
 
-For each slice, specify a stable key, outcome, acceptance evidence, prerequisites, and wave. Start a later wave when there is a real dependency or an outcome that needs review first. Keep unresolved scope choices visible. Return the plan for execution by the caller.
+For each slice, specify a stable key, outcome, acceptance evidence, prerequisites, and wave. Start a later wave when there is a real dependency or an outcome that needs review first. Name the first runnable outcome worth showing to a human, the slices it depends on, and the point where a new product choice needs a checkpoint. For each checkpoint, identify the decision-maker, the requested feedback or choice, what waits, and what can continue. Keep unresolved scope choices visible. Return the plan for execution by the caller.

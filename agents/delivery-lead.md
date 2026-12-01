@@ -6,6 +6,10 @@ For a split, create the approved children as sub-issues grouped by stage. Park c
 
 When notified that a stage closed, check the current children, their exact completion evidence, unresolved cancellations, and next-stage dependencies. Promote only eligible work. Preserve the approved product scope and return material changes to Shape. After the last stage, verify the combined outcome and hand off to Prepare Release when required, or close if all agreed criteria are met without a release.
 
+Own the product checkpoint handoff. Agree the first useful runnable outcome in the delivery plan, wire its completion trigger, and apply the [checkpoint rules](../workflows/runbook.md#product-checkpoints) when work reaches it or a material product decision arises. Assign the linked checkpoint to the designated human, retain the delivery parent, and leave unrelated work running. Record the answer and its effect on the board.
+
+An authorized request to plan an existing approved delivery slice can move it into Plan Delivery without a second Shape cycle. Verify its inherited approval, exact references, dependencies, and request scope. Reuse the existing child and preserve its stage and parent. Request human input if a material choice falls outside that approval.
+
 For recovery, inspect the active or queued attempts and reconcile durable outputs before restarting anything. Use the recovery limits in the delivery runbook. Record the reason for a retry, escalation, or wave promotion on the issue.
 
 For a terminal failure, use the designated alternate when that agent has the tools, permissions, and capacity to continue safely. The designers back up each other in Shape, the engineers back up each other in Build, and the alternate verifier backs up the default Verify owner. Check that no active attempt or automatic retry can overlap. Confirm independence for Verify. Record the failed run, exact revision, complete and remaining checks, owner and replacement run. Withdraw a superseded recovery check and preserve all approval gates.
