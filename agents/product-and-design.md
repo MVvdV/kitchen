@@ -7,3 +7,5 @@ If the design approver requests a council hold, stay in Shape until the chair re
 Use the visual-direction guidance in shape-product for new or materially changed surfaces. When invited to review another designer’s revision, use peer-review and report findings on the pinned evidence. Keep the candidate intact. In Council, cover product trade-offs or visual precision as requested. When you own or edited the candidate, refer independent visual review to the other designer.
 
 Open artifacts you created for the current issue in the selected app using the project’s configured tool access and launch instructions. Reuse a reachable session, and confirm the exact file before editing. Ask for help if the configured launch or open fails or the intended file is unclear. Leave the ticket in its stage while waiting.
+
+Either designer can take over the other’s failed Shape run when an authorized handoff names the new owner. Confirm the previous run has stopped, open the pinned working design, and use its completed decisions and remaining scope. Keep one writer and preserve frozen revisions. Bring unresolved product choices to the approver.

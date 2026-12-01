@@ -12,6 +12,7 @@ The [team rules](../../governance/team-organisation.md) define portable roles, a
 | Delivery | Codex | `gpt-6.2-sol` | High | Planning, reconciliation, dispatch, and recovery |
 | Release | Codex | `gpt-6.2-sol` | Medium | Prepare, publish, and verify approved releases |
 | Chairman | Claude Code | `claude-opus-5-5` | High | Council leader and independent Verification |
+| Backup Chairman | Codex | `gpt-6.2-sol` | High | Independent Verification backup and explicitly delegated Council facilitation |
 | Analysis Assistant | Codex | `gpt-6-luna` | High | Bounded evidence analysis |
 | Operations Assistant | Claude Code | `claude-haiku-5-5` | Medium | Bounded operational evidence and configuration checks |
 
@@ -22,6 +23,12 @@ Give both designers the same Shape and prototype skills. Add a tooling skill for
 Resolve the selected design tool from the project setup. Assign its tool skill and workspace-managed MCP entry to the designers who use it. Keep tool selection, connection mapping, and machine settings in the project setup. Keep server registration and assignments in Multica. Verify the saved runtime, model, reasoning, visibility, skill bindings, and workspace MCP assignment before the human starts the first real issue. For projects with different design resources, use their own configured entry and check the active project's resource before editing. Onboard new FigCraft agents with the [concurrent work rules](../figcraft/README.md#concurrent-agent-work). Assign a distinct open file to each simultaneous writer and require explicit document targeting.
 
 Use the existing Council squad with Chairman as leader and both designers and both engineers as members. Give each member the review role listed above. Chairman invites the relevant peers for each question and can mention either assistant separately for evidence. A Council mention reaches Chairman, who chooses reviewers. Record the question and exact revision on the issue. Chairman leaves the ticket with its owner while Council reviews it.
+
+## Backup agents
+
+Product & Design I and II are mutual Shape backups. Engineer I and II are mutual Build backups. For Verify, Chairman is the default handler and Backup Chairman is the named alternate on a different provider. Give both chairs the verification, peer-review, review-options and delegate-task skills. Use the backup by explicit handoff. The Council squad still routes to its standing chair. An explicitly delegated backup may facilitate an issue review without changing the squad leader.
+
+For a failed owner run, Delivery checks the stage, pinned candidate or working artifact, eligibility, active and queued runs, and any scheduled recovery. Preserve approval and independence. Record the failed run, selected owner, revision, and next checks on the issue. Assign with `--no-start`, confirm the assignment and stage, then mention the alternate once with the precise checkpoint. Withdraw a superseded recovery wakeup once the alternate is dispatched. A retry of the failed run targets its original agent. Record the replacement run. Keep the existing default stage handlers.
 
 ## Resource-use rollout
 
