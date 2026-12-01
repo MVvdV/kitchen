@@ -2,18 +2,34 @@
 
 Use one visible project root as the place people find the repository and working artifacts. Keep the layout independent of the issue tracker, agent runtime, and design tool. Each integration documents how its tools locate the project root and the managed checkout.
 
-## Layout
+## Local project and GitHub layout
+
+For a project with separate local docs or artifacts, use this layout:
+
+```text
+<project>/
+├── app/        Canonical local Git checkout
+├── docs/       Internal briefs, working specs, and decision notes
+└── artifacts/  Issue-scoped design, prototypes, and review evidence
+```
+
+The Git root is `app/`. Its contents appear at the GitHub repository root. Keep source, build and test inputs, lockfiles, README, CI configuration, and technical documentation intended for publication in the app repository. A clean clone of the published revision must have the inputs to build and test the app. Keep working specs, private project notes, and local review material in the outer project folders. When a project has no separate local material, use a checkout directly at the project root. Record the chosen roots in project setup.
 
 | Location | What belongs there |
 | --- | --- |
-| Project root | The human checkout and one visible `artifacts/` directory. |
-| Product repository and isolated Git worktrees | Implementation, tests, authoritative briefs under `docs/product/`, issue specs under `docs/specs/<issue-id>/`, and architecture decisions under `docs/adr/`. |
 | `artifacts/<issue-id>/intake/` | Local copies of source inputs. Link the source snapshot on the issue. |
 | `artifacts/<issue-id>/design/` | Editable design files, exploratory prototypes, and any code or instructions required to run them. |
 | `artifacts/<issue-id>/review/` | Named, revisioned previews, snapshots, and verification evidence. |
-| Run-scoped temporary storage | Rebuildable dependencies, caches, and temporary output that need only live for one run. Clean up what you created before ending the run. |
+| Managed worktree | Isolated checkout for agent code changes. The integration allocates it outside the visible project folder. |
+| Run-scoped temporary storage | Rebuildable dependencies, caches, and temporary output needed for one run. Clean up what you created. |
 
-Ignore `/artifacts/` in Git. Create issue subfolders only as needed. Use the orchestrator's managed worktree for code and the existing project artifact root for local design work. Ask before creating sibling directories in the workspace.
+Create issue subfolders only as needed. If a project uses a repository at its root and keeps local artifacts in it, ignore the local artifact path. Ask before creating extra sibling folders in the workspace. Pin the Git revision or durable artifact in the issue. Label paths as project-relative or repository-relative when the distinction matters.
+
+## Baseline and backup
+
+Keep the human checkout's `main` as the integrated baseline. After the first approved publication, track `origin/main` and fast-forward the local checkout after published changes are verified. Use release tags for exact shipped revisions. Keep work in progress on issue branches and hand off by exact commit or artifact. Before removing a worktree, confirm it is idle and preserve its needed files and commits.
+
+Back up the visible project folder, including `app/.git`, local docs, and artifacts. A GitHub clone restores the published repository. Preserve local-only refs and uncommitted work separately before any migration. Verify a backup can recover the required refs and files. Generated run directories and dependencies can be recreated once their required work is saved in Git or in the durable project folders.
 
 ## Prototypes shared across issues
 

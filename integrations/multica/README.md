@@ -18,21 +18,19 @@ For a migration, register the workspace entry, assign it to the intended agents,
 
 ## Managed local checkouts
 
-Apply the [portable project directory rules](../../workflows/project-directories.md). Use the human checkout's visible `artifacts/` root for local working files and managed worktrees for versioned product work. Record project-relative paths and exact revisions on the issue for recipients who can reach the project folder. Use an existing shared link or the minimum attachment needed when the assigned runtime or reviewer cannot reach that path.
-
-Use **Worktree** mode for projects with concurrent local agent runs. Attach one clean Git checkout per project as the baseline on the machine running the Multica daemon. Keep the human checkout separate.
+Apply the [portable project directory rules](../../workflows/project-directories.md). Record the visible project folder, canonical Git checkout, local artifact root, and GitHub integration ref in project setup. Use project-relative paths for local artifacts and exact Git revisions for source handoffs.
 
 | Location | Purpose |
 | --- | --- |
-| `~/workspace/<project>` | Human checkout for day-to-day work and previews. |
-| `~/workspace/.multica-checkouts/<project>` | Default Kitchen path for the project's dedicated baseline checkout. The dot keeps workspace listings tidy. A visible path also works when configured on the project. |
-| Multica-allocated worktree | Isolated working directory for an agent run. Multica manages its location and branch. |
+| `~/workspace/<project>/` | Visible project folder with local `docs/` and `artifacts/` where needed. |
+| `~/workspace/<project>/app/` | Canonical human checkout. Link this directory directly as the local project resource in Worktree mode. Use the project root directly for a repository-only layout. |
+| Multica-allocated worktree | Isolated run checkout. Multica manages its location outside the project folder and uses an issue branch in the linked repository. |
 
-In **In place** mode, an agent edits the attached folder directly. Multica serializes runs that use it. In **Worktree** mode, the same one attached folder supplies the baseline for separate Git worktrees. Parallel runs have their own files and index while sharing the repository's Git history. Later turns in the same agent issue conversation resume its work on its branch. Worktree isolation removes the shared-folder lock for independent runs. Runtime concurrency limits and issue dependencies still apply.
+Attach the canonical checkout on the runtime machine and select **Worktree**. The checkout itself supplies the baseline. In **In place** mode an agent edits the attached folder directly. Worktree mode gives each run separate working files and an index while sharing the Git history. Later turns can resume on the issue branch. Runtime concurrency limits and issue dependencies still apply.
 
-Keep the baseline clean. Configure its upstream and the project's GitHub resource to use the same integration branch, normally `main`. After approved changes land, fast-forward the baseline while idle. Existing issue branches may need their own update, and dependent work uses the exact revision recorded in the handoff.
+Keep the human checkout clean. Configure the GitHub resource for the same integration branch, normally `main`. After approved publication, make local `main` track `origin/main` and fast-forward it after verified changes land. Keep required local files in the project folders and ask for an accessible share when another runtime cannot reach them.
 
-Use the worktree Multica allocates. Keep disposable files in that worktree or a run-specific temporary directory. Publish durable evidence before finishing. During migration, verify two independent runs overlap in different worktrees, then retire idle manual worktrees after preserving any local files and checking their branches.
+For an approved migration, check active work and preserve local refs and evidence first. Confirm the saved resource points at the canonical checkout in Worktree mode and that the intended refs resolve. Retire an obsolete baseline checkout only after checking it is idle, clean, and fully preserved. On the next applicable product run, verify the allocated worktree is separate and the run can reach the exact source revision and local artifacts it needs.
 
 ## GitHub publication
 
